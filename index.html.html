@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muh. Dhaifullah | My Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<canvas id="spider-web"></canvas>
+<body>
+<header>
+ <div class="logo">MY PROFILE.</div>
+ <nav>
+  <a href="#home">Home</a>
+  <a href="#about">Tentang</a>
+  <a href="#skills">Minat</a>
+  <a href="#project">Proyek</a>
+  <a href="#contact">Kontak</a>
+ </nav>
+</header>
+
+<!-- HOME -->
+<!-- HOME -->
+<div class="hero" id="home">
+
+    <div class="hero-content">
+        <small>WELCOME TO MY PERSONAL WEBSITE</small>
+
+        <h1>
+            HELLO,<br>
+            I'M <span>Muh. Dhaifullah</span>
+        </h1>
+
+        <h3>Student | Physics | Technology | Martial Arts</h3>
+
+        <p>
+            Saya memiliki ketertarikan pada ilmu pengetahuan,
+            teknologi, eksperimen, seni, dan pengembangan inovasi.
+            Terus belajar, berani mencoba, dan berkembang
+            menjadi versi terbaik diri sendiri.
+        </p>
+
+        <a href="#about" class="btn">EXPLORE MY PROFILE</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="foto-diri.jpg" alt="Foto Profil">
+    </div>
+
+</div>
+<!-- ABOUT -->
+ 
+<section id="about">
+
+
+ <h2>01. ABOUT ME</h2>
+
+
+ <div class="about">
+
+
+  <p>
+   Saya adalah seorang pelajar SMA Sukma Bangsa Sigi
+   yang tertarik mempelajari bagaimana ilmu pengetahuan
+   dan seni bekerja dalam kehidupan sehari-hari.
+  </p>
+
+
+  <p>
+   Saya senang mempelajari fisika, teknologi,
+   eksperimen, serta mengembangkan ide menjadi
+   sebuah karya nyata.
+  </p>
+
+
+  <p>
+   Saya juga merupakan seorang pesilat dari perguruan
+   Pagar Nusa yang bernaung dalam IPSI.
+   Bagi saya, pencak silat bukan sekadar seni bela diri,
+   tetapi juga sarana membentuk kedisiplinan,
+   mental, tanggung jawab, sportivitas, dan karakter.
+  </p>
+
+
+ </div>
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+
+ <h2>02. MY INTERESTS</h2>
+
+ <div class="skills">
+  <span>Fisika</span>
+  <span>Teknologi</span>
+  <span>Eksperimen</span>
+  <span>Komputer</span>
+  <span>Penelitian</span>
+  <span>Pencak Silat</span>
+  <span>Seni</span>
+ </div>
+
+</section>
+
+<!-- PROJECT -->
+<section id="project">
+
+ <h2>03. MY PROJECTS</h2>
+
+ <div class="project">
+  <h3>Kamera Lubang Jarum</h3>
+  <p>
+   Rancang bangun kamera sederhana menggunakan
+   kaleng bekas untuk mempelajari sifat cahaya
+   dan pembentukan bayangan.
+  </p>
+ </div>
+
+ <div class="project">
+  <h3>Roket Air</h3>
+  <p>
+   Eksperimen fisika mengenai tekanan,
+   gaya dorong, dan gerak roket.
+  </p>
+ </div>
+
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+
+ <h2>04. CONTACT ME</h2>
+
+ <div class="contact">
+
+  <p>Terima kasih telah mengunjungi website saya.</p>
+
+  <p>
+   Email:
+   <a href="mailto:amoygaming5@gmail.com">
+    amoygaming5@gmail.com
+   </a>
+  </p>
+
+  <p>
+   Instagram:
+   <a href="https://instagram.com/dhaifullah__26"
+      target="_blank">
+    @dhaifullah__26
+   </a>
+  </p>
+
+ </div>
+
+</section>
+
+<footer>
+ © 2026 Muh. Dhaifullah | PERSONAL WEBSITE
+ <p>NEVER STOP LEARNING. NEVER STOP GROWING.</p>
+</footer>
+
+<script>
+const canvas = document.getElementById("spider-web");
+const ctx = canvas.getContext("2d");
+
+let mouseX = -1000;
+let mouseY = -1000;
+let animation = 0;
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resizeCanvas();
+window.addEventListener("resize", resizeCanvas);
+
+window.addEventListener("mousemove", (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+});
+
+window.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget) {
+        mouseX = -1000;
+        mouseY = -1000;
+    }
+});
+
+function drawWeb() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    if (mouseX < 0) {
+        requestAnimationFrame(drawWeb);
+        return;
+    }
+
+    animation += 0.035;
+
+    const radius = 35 + Math.sin(animation) * 4;
+    const spokes = 10;
+
+    ctx.strokeStyle = "rgba(237, 38, 56, 0.55)";
+    ctx.lineWidth = 0.8;
+
+    // Garis utama jaring
+    for (let i = 0; i < spokes; i++) {
+        const angle = (Math.PI * 2 / spokes) * i;
+
+        ctx.beginPath();
+        ctx.moveTo(mouseX, mouseY);
+        ctx.lineTo(
+            mouseX + Math.cos(angle) * radius,
+            mouseY + Math.sin(angle) * radius
+        );
+        ctx.stroke();
+    }
+
+    // Lingkaran jaring bergerak
+    for (let r = 10; r <= radius; r += 10) {
+        const animatedRadius = r + Math.sin(animation + r) * 2;
+
+        ctx.beginPath();
+        ctx.arc(mouseX, mouseY, animatedRadius, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+
+    // Cahaya pusat
+    ctx.beginPath();
+    ctx.arc(mouseX, mouseY, 2, 0, Math.PI * 2);
+    ctx.fillStyle = "#ed2638";
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = "#ed2638";
+    ctx.fill();
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(drawWeb);
+}
+
+drawWeb();
+</script>
+<!-- MUSIK WEBSITE -->
+<audio id="bg-music" loop>
+    <source src="lagu-website.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<button id="music-btn" onclick="toggleMusic()">
+    ▶ Play Music
+</button>
+
+<script>
+    const music = document.getElementById("bg-music");
+    const button = document.getElementById("music-btn");
+
+    function toggleMusic() {
+        if (music.paused) {
+            music.play()
+                .then(() => {
+                    button.innerHTML = "⏸ Pause Music";
+                })
+                .catch((error) => {
+                    alert("Musik gagal diputar. Periksa nama dan format file.");
+                    console.log(error);
+                });
+        } else {
+            music.pause();
+            button.innerHTML = "▶ Play Music";
+        }
+    }
+</script>
+</script>
+</body>
+</html>

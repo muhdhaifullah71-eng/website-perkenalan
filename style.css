@@ -1,0 +1,490 @@
+
+/* =================================
+   1. RESET DAN PENGATURAN UTAMA
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #07090f;
+    color: white;
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* =================================
+   2. NAVBAR
+================================= */
+
+header {
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 7, 14, 0.95);
+    border-bottom: 1px solid #e32636;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #ed2638;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #ed2638;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #ed2638;
+}
+
+/* =================================
+   3. HERO / BAGIAN DEPAN
+================================= */
+
+.hero {
+    min-height: 90vh;
+    padding: 80px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(circle at 85% 35%, #e5092866, transparent 35%),
+        radial-gradient(circle at 10% 90%, #075be866, transparent 40%),
+        linear-gradient(125deg, #02030a, #160711, #030817);
+}
+
+/* JARING LABA-LABA DI LATAR */
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.22;
+    background-image:
+        repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            transparent 0deg 14deg,
+            #ffffff55 15deg 15.4deg,
+            transparent 16deg 30deg
+        );
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    pointer-events: none;
+}
+
+/* KONTEN TEKS */
+
+.hero-content {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.hero small {
+    color: #ed2638;
+    letter-spacing: 5px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: 65px;
+    line-height: 1.2;
+    margin: 20px 0;
+    animation: muncul 1s ease;
+    color: white;
+}
+
+.hero h1 span {
+    color: #ed2638;
+    text-shadow: 0 0 20px #ed263877;
+}
+
+.hero h3 {
+    color: #168bff;
+    font-size: 20px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 20px 0 30px;
+    color: #cbd5e1;
+}
+
+/* FOTO DI SISI KANAN */
+
+.hero-image {
+    flex: 0 0 340px;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: center;
+    border: 3px solid #ed2638;
+    border-radius: 18px;
+    box-shadow:
+        0 0 20px #ed263877,
+        0 0 55px #0875e644;
+    transition: 0.4s;
+}
+
+.hero-image img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 35px #ed2638;
+}
+
+/* TAMPILAN HP */
+
+@media (max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 70px 7%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-image {
+        flex: none;
+        width: min(280px, 100%);
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+}
+
+/* =================================
+   4. TOMBOL
+================================= */
+
+.btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #ed2638;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 0 15px #ed263855;
+}
+
+.btn:hover {
+    background: #147ce5;
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #147ce5;
+}
+
+/* =================================
+   5. SECTION
+================================= */
+
+section {
+    padding: 90px 10%;
+    position: relative;
+}
+
+h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #ed2638;
+    letter-spacing: 2px;
+    text-shadow: 0 0 12px #ed263844;
+}
+
+/* =================================
+   6. KARTU PROFIL DAN PROYEK
+================================= */
+
+.about,
+.project {
+    background:
+        linear-gradient(
+            135deg,
+            #151923,
+            #101521
+        );
+
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #303746;
+    border-left: 4px solid #ed2638;
+    margin-bottom: 22px;
+    transition: 0.3s;
+}
+
+.about:hover,
+.project:hover {
+    transform: translateY(-5px);
+    border-color: #168bff;
+    box-shadow: 0 10px 30px #ed263822;
+}
+
+.about p,
+.project p {
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.project h3 {
+    color: #168bff;
+    margin-bottom: 10px;
+}
+
+/* =================================
+   7. MINAT DAN KEMAMPUAN
+================================= */
+
+.skills {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.skills span {
+    background: #171d2b;
+    border: 1px solid #168bff;
+    padding: 11px 22px;
+    border-radius: 25px;
+    color: white;
+    transition: 0.3s;
+}
+
+.skills span:hover {
+    background: #ed2638;
+    border-color: #ed2638;
+    transform: scale(1.08);
+    box-shadow: 0 0 15px #ed263866;
+}
+
+/* =================================
+   8. KONTAK
+================================= */
+
+.contact {
+    background: #151923;
+    padding: 30px;
+    border: 1px solid #303746;
+    border-left: 4px solid #168bff;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.contact:hover {
+    border-color: #ed2638;
+    transform: translateY(-5px);
+}
+
+.contact p {
+    color: #cbd5e1;
+    margin-bottom: 10px;
+}
+
+.contact a {
+    color: #168bff;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    color: #ed2638;
+}
+
+/* =================================
+   9. FOOTER
+================================= */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #080a12;
+    border-top: 1px solid #ed2638;
+    color: #94a3b8;
+}
+
+footer p {
+    color: #ed2638;
+    margin-top: 5px;
+}
+
+/* =================================
+   10. ANIMASI
+================================= */
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   11. RESPONSIVE HP DAN TABLET
+================================= */
+
+@media (max-width: 700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 5px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 100px 7%;
+        min-height: 80vh;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero h3 {
+        font-size: 16px;
+    }
+
+    section {
+        padding: 70px 7%;
+    }
+
+    h2 {
+        font-size: 27px;
+    }
+}
+/* JARING LABA-LABA INTERAKTIF */
+
+#spider-web {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+#spider-web {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+/* MEMBUAT TULISAN DAN FOTO SEJAJAR */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 85vh;
+    padding: 50px 8%;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 60%;
+    max-width: 650px;
+}
+
+.hero-image {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 300px;
+    height: 380px;
+    z-index: 2;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid #ed2638;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(237, 38, 56, 0.5);
+}
+
+/* Tampilan layar kecil */
+@media (max-width: 768px) {
+    .hero {
+        flex-direction: column;
+        padding: 40px 6%;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-image {
+        position: relative;
+        top: auto;
+        right: auto;
+        transform: none;
+        margin: 35px auto 0;
+        width: 230px;
+        height: 290px;
+    }
+}
+
+/* TOMBOL MUSIK */
+#music-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 1000;
+
+    padding: 12px 22px;
+    background: #ed2638;
+    color: white;
+
+    border: 2px solid #168bff;
+    border-radius: 30px;
+
+    font-weight: bold;
+    cursor: pointer;
+
+    box-shadow: 0 0 15px #ed2638;
+    transition: 0.3s;
+}
+
+#music-btn:hover {
+    background: #168bff;
+    box-shadow: 0 0 20px #168bff;
+    transform: scale(1.05);
+}
